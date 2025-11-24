@@ -1,0 +1,53 @@
+# <ADD THE REQUIRED CANARY COMMENT LINE FROM THE CI LOGS ABOVE THIS LINE>
+
+id: 673
+name: Deep ML Diagnostics
+instruction: >
+  Analyze a small convolutional neural network by running Deep_ML.py.
+  Generate activation histograms, a gradient-flow plot, and a JSON report
+  that summarizes vanishing and exploding gradients.
+
+author_name: "Deshawn Pogue"
+author_email: "deshawn.pogue@example.com"
+category: "deep-learning"
+tags:
+  - "pytorch"
+  - "cnn"
+  - "diagnostics"
+difficulty: hard
+parser_name: "code_execution_default"
+expert_time_estimate_min: 45
+junior_time_estimate_min: 90
+
+description: >
+  This task builds and trains a tiny CNN on synthetic data, records the
+  activation distributions for each layer, and measures gradient norms
+  to diagnose vanishing or exploding gradients. The agent must run the
+  Deep_ML.py script to produce a JSON report and diagnostic plots.
+
+type: code_execution
+
+entrypoint: Deep_ML.py
+
+input_files: []
+
+output_files:
+  - report.json
+  - gradient_flow.png
+  - activation_000_conv1.png
+  - activation_001_relu1.png
+  - activation_002_conv2.png
+  - activation_003_relu2.png
+  - activation_004_fc.png
+
+solution:
+  - bash solution.sh
+
+tests:
+  - tests/test_basic.py
+
+dependencies:
+  pip:
+    - torch==2.2.0
+    - numpy==1.26.4
+    - matplotlib==3.8.2
